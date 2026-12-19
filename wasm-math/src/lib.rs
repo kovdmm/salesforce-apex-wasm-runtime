@@ -1,4 +1,4 @@
-#![no_std]
+#![cfg_attr(target_arch = "wasm32", no_std)]
 
 #[cfg(target_arch = "wasm32")]
 #[panic_handler]
@@ -8,11 +8,15 @@ fn panic(_info: &core::panic::PanicInfo) -> ! {
 
 #[unsafe(no_mangle)]
 pub extern "C" fn div(a: i32, b: i32) -> i32 {
-    a / b
+    #[cfg(target_arch = "wasm32")]
+    if b == 0 {
+        core::arch::wasm32::unreachable();
+    }
+    a.wrapping_div(b)
 }
 
 #[unsafe(no_mangle)]
-pub extern "C" fn mult(a: i32, b: i32) -> i32 {
+pub extern "C" fn mul(a: i32, b: i32) -> i32 {
     a * b
 }
 
@@ -68,18 +72,18 @@ mod tests {
     }
 
     #[test]
-    fn test_mult() {
-        assert_eq!(mult(1, 1), 1);
-        assert_eq!(mult(1, 2), 2);
-        assert_eq!(mult(2, 2), 4);
-        assert_eq!(mult(11, 3), 33);
-        assert_eq!(mult(33, 3), 99);
-        assert_eq!(mult(5, 6), 30);
+    fn test_mul() {
+        assert_eq!(mul(1, 1), 1);
+        assert_eq!(mul(1, 2), 2);
+        assert_eq!(mul(2, 2), 4);
+        assert_eq!(mul(11, 3), 33);
+        assert_eq!(mul(33, 3), 99);
+        assert_eq!(mul(5, 6), 30);
         
-        assert_eq!(mult(10, 2), 20);
-        assert_eq!(mult(-10, 2), -20);
-        assert_eq!(mult(10, -2), -20);
-        assert_eq!(mult(-10, -2), 20);
+        assert_eq!(mul(10, 2), 20);
+        assert_eq!(mul(-10, 2), -20);
+        assert_eq!(mul(10, -2), -20);
+        assert_eq!(mul(-10, -2), 20);
     }
 
     #[test]

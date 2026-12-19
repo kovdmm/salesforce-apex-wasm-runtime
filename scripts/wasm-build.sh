@@ -10,7 +10,7 @@ cd ..
 mkdir -p wasm-runtime/force-app/main/default/staticresources/wasm-math
 cp wasm-math/target/wasm32-unknown-unknown/release/wasm_math.wasm \
     wasm-runtime/force-app/main/default/staticresources/wasm-math/wasm_math.wasm
-echo <<EOF > wasm-runtime/force-app/main/default/staticresources/wasm-math/wasm_math.resource-meta.xml
+cat > wasm-runtime/force-app/main/default/staticresources/wasm-math/wasm_math.resource-meta.xml << EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
     <cacheControl>Public</cacheControl>

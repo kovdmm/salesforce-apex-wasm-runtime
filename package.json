@@ -5,10 +5,12 @@
   "license": "MIT",
   "scripts": {
     "clean": "bash scripts/clean.sh",
-    "wasm:build": "bash scripts/build-wasm.sh",
-    "wasm:test": "bash scripts/test-wasm.sh",
-    "sf:deploy": "bash scripts/deploy.sh",
-    "sf:test": "bash scripts/apex-run-tests.sh"
+    "format": "bash scripts/format.sh",
+    "wasm:build": "bash scripts/wasm-build.sh",
+    "wasm:test": "bash scripts/wasm-test.sh",
+    "wasm:lint": "cd wasm-math && cargo clippy -- -D warnings",
+    "sf:deploy": "bash scripts/sf-deploy.sh",
+    "sf:test": "bash scripts/sf-test.sh"
   },
   "devDependencies": {
     "@prettier/plugin-xml": "^3.4.2",

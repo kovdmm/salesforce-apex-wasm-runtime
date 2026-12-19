@@ -1,0 +1,10 @@
+# dependencies
+node_modules/
+
+# build artifacts
+target/
+*.wat
+*.wasm
+
+# rust
+*.rs

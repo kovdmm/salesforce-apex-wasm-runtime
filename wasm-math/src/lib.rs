@@ -51,7 +51,6 @@ pub extern "C" fn fact(n: i32) -> i32 {
     (1..=n).product()
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -64,7 +63,7 @@ mod tests {
         assert_eq!(div(33, 3), 11);
         assert_eq!(div(100, 3), 33);
         assert_eq!(div(35, 6), 5);
-        
+
         assert_eq!(div(10, 2), 5);
         assert_eq!(div(-10, 2), -5);
         assert_eq!(div(10, -2), -5);
@@ -79,7 +78,7 @@ mod tests {
         assert_eq!(mul(11, 3), 33);
         assert_eq!(mul(33, 3), 99);
         assert_eq!(mul(5, 6), 30);
-        
+
         assert_eq!(mul(10, 2), 20);
         assert_eq!(mul(-10, 2), -20);
         assert_eq!(mul(10, -2), -20);

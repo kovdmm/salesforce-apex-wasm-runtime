@@ -1,0 +1,18 @@
+{
+  "name": "salesforce-apex-wasm-runtime",
+  "version": "1.0.0",
+  "private": false,
+  "license": "MIT",
+  "scripts": {
+    "clean": "bash scripts/clean.sh",
+    "wasm:build": "bash scripts/build-wasm.sh",
+    "wasm:test": "bash scripts/test-wasm.sh",
+    "sf:deploy": "bash scripts/deploy.sh",
+    "sf:test": "bash scripts/apex-run-tests.sh"
+  },
+  "devDependencies": {
+    "@prettier/plugin-xml": "^3.4.2",
+    "prettier": "^3.10.3",
+    "prettier-plugin-apex": "^3.0.0"
+  }
+}

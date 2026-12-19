@@ -1,5 +1,5 @@
 {
   "printWidth": 120,
   "tabWidth": 2,
-  "plugins": ["prettier-plugin-apex", "@prettier/plugin-xml"]
+  "plugins": ["prettier-plugin-apex", "@prettier/plugin-xml", "prettier-plugin-sh"]
 }

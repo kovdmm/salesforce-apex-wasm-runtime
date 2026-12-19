@@ -3,9 +3,14 @@
   "version": "1.0.0",
   "private": false,
   "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=23.6.0"
+  },
   "scripts": {
     "clean": "bash scripts/clean.sh",
     "format": "bash scripts/format.sh",
+    "ts:test": "vitest run --coverage",
     "wasm:build": "bash scripts/wasm-build.sh",
     "wasm:test": "bash scripts/wasm-test.sh",
     "wasm:lint": "cd wasm-math && cargo clippy -- -D warnings",
@@ -14,7 +19,13 @@
   },
   "devDependencies": {
     "@prettier/plugin-xml": "^3.4.2",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "prettier": "^3.10.3",
-    "prettier-plugin-apex": "^3.0.0"
+    "prettier-plugin-apex": "^3.0.0",
+    "prettier-plugin-sh": "^0.20.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   }
 }

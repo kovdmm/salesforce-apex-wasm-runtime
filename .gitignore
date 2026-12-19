@@ -4,3 +4,6 @@ node_modules/
 # build artifacts
 wasm-runtime/force-app/main/default/staticresources/wasm-math/
 target/
+
+# test coverage reports
+coverage/

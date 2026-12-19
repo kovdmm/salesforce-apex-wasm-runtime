@@ -2,5 +2,5 @@
 
 set -e
 
-npx prettier --write .
+yarn prettier --write .
 cd wasm-math && cargo fmt

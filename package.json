@@ -14,6 +14,7 @@
     "wasm:build": "bash scripts/wasm-build.sh",
     "wasm:test": "bash scripts/wasm-test.sh",
     "wasm:lint": "cd wasm-math && cargo clippy -- -D warnings",
+    "wasm:dump": "bash scripts/wasm-dump.sh",
     "sf:deploy": "bash scripts/sf-deploy.sh",
     "sf:test": "bash scripts/sf-test.sh"
   },

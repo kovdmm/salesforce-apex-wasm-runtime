@@ -4,6 +4,10 @@ export class WasmReader {
   #bytes: number[] = [];
   #pos: number = 0;
 
+  get pos(): number {
+    return this.#pos;
+  }
+
   constructor(bytes: number[]) {
     this.#bytes = bytes;
   }
@@ -94,10 +98,19 @@ export class WasmReader {
     return result;
   }
 
-  readName() {
+  readName(): string {
     let bytesCount = this.readU32();
     let bytes = this.readBytes(bytesCount);
     return String.fromCharCode(...bytes);
+  }
+
+  readVec(): number[] {
+    let vec: number[] = [];
+    let n = this.readU32();
+    for (let i = 0; i < n; i++) {
+      vec.push(this.readByte());
+    }
+    return vec;
   }
 
   skip(n: number) {

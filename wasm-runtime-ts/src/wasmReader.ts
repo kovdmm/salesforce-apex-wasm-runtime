@@ -104,7 +104,7 @@ export class WasmReader {
     if (n < 0) {
       throw new WasmTrap("Cannot skip negative number of bytes");
     }
-    if (this.#pos + n >= this.#bytes.length) {
+    if (this.#pos + n > this.#bytes.length) {
       throw new WasmTrap("New index out of bounds");
     }
     this.#pos += n;

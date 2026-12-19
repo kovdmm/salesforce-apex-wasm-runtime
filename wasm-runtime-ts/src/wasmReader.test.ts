@@ -1,7 +1,7 @@
 import { describe, test, expect } from "vitest";
 
 import { WasmReader } from "./wasmReader";
-import { expectFailure } from "node:test";
+import { WasmTrap } from "./wasmTrap";
 
 let textEncoder = new TextEncoder();
 
@@ -78,8 +78,6 @@ describe("WasmReader", () => {
     expect(reader.readName()).toBe("Hello World!");
     expect(reader.readName()).toBe("Hello");
 
-    expectFailure("corrupted data should fail", () => {
-      reader.readName();
-    });
+    expect(() => reader.readName()).toThrow(WasmTrap);
   });
 });

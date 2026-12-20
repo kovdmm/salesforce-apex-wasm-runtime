@@ -1,16 +1,31 @@
 import { WasmReader } from "./wasmReader.ts";
 import { WasmTrap } from "./wasmTrap.ts";
 
-const FUNCTYPE = 0x60;
+const FUNC_TYPE = 0x60;
+const FUNC_KIND = 0x00;
+const TYPE_SECTION_ID = 0x01;
+const FUNC_SECTION_ID = 0x03;
+const EXPORT_SECTION_ID = 0x07;
+const CODE_SECTION_ID = 0x0a;
 
 export class WasmFuncType {
-  params: number[] = [];
-  results: number[] = [];
+  params: number[];
+  results: number[];
+
+  constructor(params: number[], results: number[]) {
+    this.params = params;
+    this.results = results;
+  }
 }
 
 export class WasmFunction {
-  type: WasmFuncType = new WasmFuncType();
+  type: WasmFuncType;
+  locals: number[] = [];
   code: number[] = [];
+
+  constructor(type: WasmFuncType) {
+    this.type = type;
+  }
 }
 
 export class WasmModule {
@@ -39,48 +54,66 @@ export class WasmParser {
       const startPos = this.#reader.pos;
 
       switch (sectionId) {
-        // Type
-        case 1:
+        case TYPE_SECTION_ID:
           const typesCount = this.#reader.readU32();
           for (let i = 0; i < typesCount; i++) {
             const t = this.#reader.readByte();
 
-            if (t != FUNCTYPE) {
+            if (t != FUNC_TYPE) {
               throw new WasmTrap(`Unrecognized type '0x${t.toString(16).toUpperCase()}'`);
             }
 
-            const type = new WasmFuncType();
-            type.params.push(...this.#reader.readVec());
-            type.results.push(...this.#reader.readVec());
+            const type = new WasmFuncType(this.#reader.readVec(), this.#reader.readVec());
             module.types.push(type);
           }
           break;
 
-        // Function
-        case 3:
+        case FUNC_SECTION_ID:
           const funcsCount = this.#reader.readU32();
           for (let i = 0; i < funcsCount; i++) {
             const funcTypeIndex = this.#reader.readU32();
-            const func = new WasmFunction();
-            func.type = module.types[funcTypeIndex];
+            const func = new WasmFunction(module.types[funcTypeIndex]);
             module.functions.push(func);
           }
           break;
 
-        // Export
-        case 7:
-          // TODO: parse exports (ignore memory)
-          this.#reader.skip(sectionSize);
+        case EXPORT_SECTION_ID:
+          const exportsCount = this.#reader.readU32();
+          for (let i = 0; i < exportsCount; i++) {
+            const name = this.#reader.readName();
+            const kind = this.#reader.readU32();
+            const index = this.#reader.readU32();
+
+            if (kind > 0x03) {
+              throw new WasmTrap("Unrecognized export kind");
+            }
+            if (kind !== FUNC_KIND) {
+              continue; // ignore memory
+            }
+
+            module.exports[name] = module.functions[index];
+          }
           break;
 
-        // Code
-        case 10:
-          // TODO: parse function bodies (or just save them to )
-          this.#reader.skip(sectionSize);
+        case CODE_SECTION_ID:
+          const codeBlocksCount = this.#reader.readU32();
+          for (let i = 0; i < codeBlocksCount; i++) {
+            const codeBlockSize = this.#reader.readU32();
+            const beforeLocalsPos = this.#reader.pos;
+
+            const localBlocksCount = this.#reader.readU32();
+            for (let j = 0; j < localBlocksCount; j++) {
+              const localBlockSize = this.#reader.readU32();
+              const type = this.#reader.readByte();
+              module.functions[i].locals.push(...new Array(localBlockSize).fill(type));
+            }
+
+            const instructionsSize = beforeLocalsPos - this.#reader.pos + codeBlockSize;
+            module.functions[i].code = this.#reader.readBytes(instructionsSize);
+          }
           break;
 
-        // Other (memory)
-        default:
+        default: // Other sections (e.g. memory)
           this.#reader.skip(sectionSize);
       }
 
